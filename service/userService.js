@@ -542,6 +542,7 @@ exports.signIn = async (req, res, next) => {
       })
       .json({
         status: "success",
+        token,
         data: sanitizeUser(user),
       });
   } catch (err) {

@@ -14,7 +14,7 @@ exports.hashPassword = async (plainTextPassword) => {
 
 exports.generateJWT = async (data) => {
   const token = jwt.sign(data, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN,
+    expiresIn: process.env.JWT_EXPIRES_IN?.trim() || "1h",
   });
   return token;
 };
